@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Metadata -->
+    <title>Free Typing Speed Test Online — Check WPM & Accuracy | TypeMaster</title>
+    <meta name="description" content="Test your typing speed online for free with TypeMaster. Measure WPM, accuracy and errors, practice typing and track your progress.">
+    <meta name="keywords" content="Typing Speed Test, Typing Test, Typing Speed, WPM Test, Typing Practice, Typing Accuracy Test, Online Typing Test, WPM Calculator, Keyboard Practice">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <style>
+        /* CSS Variables - Theming */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f0f4f8, #e2e8f0);
+            --surface: rgba(255, 255, 255, 0.65);
+            --surface-hover: rgba(255, 255, 255, 0.8);
+            --border: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-shadow: #1d4ed8;
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+            --key-bg: rgba(255, 255, 255, 0.9);
+            --key-shadow: #cbd5e1;
+            --key-text: #334155;
+            --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+            --typing-caret: #3b82f6;
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: linear-gradient(135deg, #0f172a, #020617);
+            --surface: rgba(30, 41, 59, 0.5);
+            --surface-hover: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-shadow: #1e3a8a;
+            --correct: #4ade80;
+            --incorrect: #f87171;
+            --key-bg: rgba(51, 65, 85, 0.9);
+            --key-shadow: #0f172a;
+            --key-text: #cbd5e1;
+            --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+            --typing-caret: #60a5fa;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.2s;
+            position: relative;
+            z-index: 10;
+        }
+        
+        a:hover { color: var(--primary); }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 700; margin-bottom: 1rem; }
+        p { line-height: 1.6; margin-bottom: 1rem; color: var(--text-muted); }
+
+        /* Premium 3D Glassmorphism Classes */
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+            padding: 40px 0;
+            flex: 1;
+        }
+        
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 10;
+            position: relative;
+        }
+
+        .logo-img { height: 32px; width: auto; object-fit: contain; }
+        .logo-text span { color: var(--primary); }
+
+        nav.desktop-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--surface-hover);
+            color: var(--primary);
+        }
+
+        .theme-toggle, .mobile-menu-btn {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        .theme-toggle:hover { background: var(--surface-hover); }
+
+        .mobile-menu-btn { display: none; }
+
+        /* Buttons - 3D */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            text-align: center;
+            user-select: none;
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: #ffffff;
+            box-shadow: 0 6px 0 var(--primary-shadow), 0 10px 20px rgba(0,0,0,0.2);
+            transform: translateY(0);
+        }
+        
+        .btn-primary:active {
+            box-shadow: 0 0px 0 var(--primary-shadow), 0 4px 10px rgba(0,0,0,0.2);
+            transform: translateY(6px);
+        }
+
+        .btn-secondary {
+            background: var(--surface-hover);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 0 var(--key-shadow), 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary:active {
+            box-shadow: 0 0px 0 var(--key-shadow), 0 2px 5px rgba(0,0,0,0.1);
+            transform: translateY(4px);
+        }
+
+        /* Home View */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h1 { font-size: 3rem; background: linear-gradient(to right, var(--primary), #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px auto; }
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+        .feature-card {
+            padding: 24px;
+            text-align: center;
+        }
+        .feature-card:hover { transform: translateY(-5px) scale(1.02); }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 15px; color: var(--primary); }
+
+        /* Typing Test Area */
+        .test-config {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: relative;
+            z-index: 10;
+        }
+        .config-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .config-btn {
+            background: none; border: none; padding: 6px 12px;
+            border-radius: 8px; color: var(--text-muted); cursor: pointer;
+            font-weight: 500; transition: 0.2s;
+            position: relative; z-index: 10; pointer-events: auto;
+        }
+        .config-btn:hover, .config-btn.active {
+            background: var(--surface-hover); color: var(--primary);
+        }
+
+        .typing-area-container {
+            position: relative;
+            padding: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            min-height: 180px;
+            cursor: text;
+            overflow: hidden;
+            border-radius: 16px;
+            z-index: 5;
+        }
+        .typing-area-container:focus-within {
+            box-shadow: 0 0 0 2px var(--primary), var(--glass-shadow);
+        }
+
+        #hidden-input {
+            position: absolute;
+            top: 0; left: 0;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #text-display {
+            position: relative;
+            color: var(--text-muted);
+            transition: transform 0.2s ease-out;
+            pointer-events: none;
+        }
+
+        #text-display span {
+            border-radius: 2px;
+            transition: color 0.1s, background 0.1s;
+        }
+
+        #text-display span.correct { color: var(--correct); }
+        #text-display span.incorrect { color: var(--incorrect); background: rgba(239,68,68,0.2); }
+        
+        #text-display span.active {
+            color: var(--text-main);
+            position: relative;
+        }
+        
+        #text-display span.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 100%;
+            height: 3px;
+            background: var(--typing-caret);
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .live-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        .stat-val { color: var(--primary); }
+
+        /* Keyboard Visualizer */
+        .keyboard-wrapper {
+            margin-top: 30px;
+            padding: 20px;
+            perspective: 1000px;
+            transition: opacity 0.3s, height 0.3s;
+        }
+        .keyboard {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            transform: rotateX(10deg);
+            transform-style: preserve-3d;
+        }
+        .kb-row { display: flex; gap: 8px; justify-content: center; width: 100%; }
+        .key {
+            background: var(--key-bg);
+            color: var(--key-text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 0;
+            min-width: 45px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 5px 0 var(--key-shadow), 0 8px 10px rgba(0,0,0,0.1);
+            transition: transform 0.05s, box-shadow 0.05s, background 0.1s;
+            user-select: none;
+        }
+        .key.pressed {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 var(--key-shadow), 0 2px 3px rgba(0,0,0,0.1);
+        }
+        .key.correct { background: var(--correct); color: white; }
+        .key.incorrect { background: var(--incorrect); color: white; }
+        
+        .key.wide { min-width: 65px; }
+        .key.spacebar { min-width: 250px; }
+
+        /* Results & Graph */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .result-card {
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .result-card h3 { font-size: 1rem; color: var(--text-muted); margin-bottom: 5px; }
+        .result-card .huge { font-size: 3rem; font-weight: 700; color: var(--primary); }
+        .result-card .big { font-size: 2rem; font-weight: 700; }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 30px;
+            padding: 20px;
+            position: relative;
+        }
+        canvas#wpmChart { width: 100%; height: 100%; position: relative; z-index: 2; }
+
+        /* Ads */
+        .ad-container {
+            width: 100%;
+            min-height: 90px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Custom Mode */
+        .custom-textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 10;
+        }
+        .custom-textarea:focus { outline: none; border-color: var(--primary); }
+
+        /* Stats Table */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .stats-table th, .stats-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .stats-table th { color: var(--text-muted); font-weight: 600; }
+
+        /* Footer */
+        footer {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            padding: 40px 20px 20px;
+            margin-top: auto;
+            position: relative;
+            z-index: 10;
+        }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        .footer-col h4 { margin-bottom: 15px; color: var(--text-main); }
+        .footer-col a { display: block; margin-bottom: 10px; color: var(--text-muted); }
+        .footer-col a:hover { color: var(--primary); }
+        
+        .developer-col p {
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .contact-link {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main) !important;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            width: fit-content;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .contact-link:hover {
+            background: var(--primary);
+            color: #fff !important;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.25);
+        }
+
+        .signature-img {
+            max-width: 150px;
+            height: auto;
+            display: block;
+            margin: 15px 0;
+            opacity: 0.85;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        [data-theme="dark"] .signature-img { filter: invert(1) opacity(0.85); }
+
+        .copyright-area {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            nav.desktop-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--surface);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                z-index: 100;
+            }
+            nav.desktop-nav.open { display: flex; }
+            .hero h1 { font-size: 2.2rem; }
+            .typing-area-container { font-size: 1.2rem; }
+            .keyboard-wrapper { display: none !important; }
+            .btn { width: 100%; }
+            .test-config { flex-direction: column; align-items: flex-start; }
+            .live-stats { font-size: 1rem; }
+            .contact-link { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area" onclick="navigateTo('home')" role="button" tabindex="0">
+                <img id="header-logo" src="" alt="" class="logo-img" style="display:none;">
+                <div class="logo-text">Type<span>Master</span></div>
+            </div>
+            
+            <nav class="desktop-nav" id="main-nav">
+                <a href="#" class="nav-link" data-target="home">Home</a>
+                <a href="#" class="nav-link" data-target="typing-test">Typing Test</a>
+                <a href="#" class="nav-link" data-target="practice">Practice</a>
+                <a href="#" class="nav-link" data-target="custom">Custom Text</a>
+                <a href="#" class="nav-link" data-target="statistics">Statistics</a>
+                <a href="#" class="nav-link" data-target="leaderboard">Leaderboard</a>
+                <a href="#" class="nav-link" data-target="about">About</a>
+            </nav>
+
+            <div style="display: flex; gap: 10px; align-items: center; position: relative; z-index: 20;">
+                <button type="button" class="theme-toggle" id="btn-sound" title="Toggle Sound">🔊</button>
+                <button type="button" class="theme-toggle" id="btn-theme" title="Toggle Theme">🌓</button>
+                <button type="button" class="mobile-menu-btn" id="btn-menu" title="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Top Ad Placeholder -->
+        <div class="ad-container">
+            Advertisement
+        </div>
+
+        <!-- VIEW: Home -->
+        <section id="view-home" class="view-section active">
+            <div class="hero">
+                <h1>Test Your Typing Speed</h1>
+                <p>Improve your typing speed, accuracy, and confidence with a professional, privacy-focused online typing test platform.</p>
+                <div class="hero-buttons">
+                    <button type="button" class="btn btn-primary" id="btn-hero-start">Start Typing Test</button>
+                    <button type="button" class="btn btn-secondary" id="btn-hero-practice">Practice Typing</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast & Accurate</h3>
+                    <p>Precise standard WPM calculations with real-time feedback.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Detailed Statistics</h3>
+                    <p>Track your typing journey with graphs and historical data.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Optimized for all devices including phones and tablets.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: Typing Test -->
+        <section id="view-typing-test" class="view-section">
+            <div class="glass-card test-config" id="test-config-bar">
+                <div class="config-group" id="time-options">
+                    <span style="color:var(--text-muted); font-size:0.9rem;">Time:</span>
+                    <button type="button" class="config-btn active" data-val="15">15s</button>
+                    <button type="button" class="config-btn" data-val="30">30s</button>
+                    <button type="button" class="config-btn" data-val="60">60s</button>
+                    <button type="button" class="config-btn" data-val="120">120s</button>
+                    <button type="button" class="config-btn" data-val="300">300s</button>
+                </div>
+                <div class="config-group" id="difficulty-options">
+                    <span style="color:var(--text-muted); font-size:0.9rem;">Mode:</span>
+                    <button type="button" class="config-btn" data-val="beginner">Beginner</button>
+                    <button type="button" class="config-btn active" data-val="easy">Easy</button>
+                    <button type="button" class="config-btn" data-val="medium">Medium</button>
+                    <button type="button" class="config-btn" data-val="hard">Hard</button>
+                    <button type="button" class="config-btn" data-val="expert">Expert</button>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="live-stats">
+                    <div id="live-time">Time: <span class="stat-val">15</span></div>
+                    <div id="live-wpm">WPM: <span class="stat-val">0</span></div>
+                    <div id="live-acc">Acc: <span class="stat-val">100%</span></div>
+                </div>
+
+                <div class="typing-area-container" id="typing-container" tabindex="0">
+                    <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <div id="text-display"></div>
+                </div>
+            </div>
+
+            <!-- 3D Keyboard Visualizer -->
+            <div class="keyboard-wrapper" id="keyboard-viz">
+                <div class="keyboard glass-card" style="padding: 15px; border-radius: 12px;">
+                    <!-- Auto-generated in JS for cleanliness -->
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="btn-restart-test">Restart (Tab + Enter)</button>
+                <button type="button" class="btn btn-secondary" id="btn-toggle-keyboard">Toggle Keyboard</button>
+            </div>
+        </section>
+
+        <!-- VIEW: Custom Input -->
+        <section id="view-custom" class="view-section">
+            <div class="glass-card" style="padding: 30px;">
+                <h2>Custom Text Practice</h2>
+                <p>Paste or type your own text below to practice with custom content.</p>
+                <textarea id="custom-text-input" class="custom-textarea" placeholder="Paste your text here..."></textarea>
+                <div id="custom-error" style="color: var(--incorrect); margin-bottom: 15px; display: none;">Please enter valid text to continue.</div>
+                <button type="button" class="btn btn-primary" id="btn-start-custom">Start Custom Test</button>
+            </div>
+        </section>
+
+        <!-- VIEW: Results -->
+        <section id="view-results" class="view-section">
+            <div class="glass-card" style="padding: 30px; margin-bottom: 30px; text-align: center;">
+                <h2 id="result-rating">Expert Typist</h2>
+                <p id="result-message">Great job! Keep practicing to improve.</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="glass-card result-card">
+                    <h3>Net WPM</h3>
+                    <div class="huge" id="res-wpm">0</div>
+                </div>
+                <div class="glass-card result-card">
+                    <h3>Accuracy</h3>
+                    <div class="huge" id="res-acc">0%</div>
+                </div>
+                <div class="glass-card result-card">
+                    <h3>Gross WPM</h3>
+                    <div class="big" id="res-gross">0</div>
+                </div>
+                <div class="glass-card result-card">
+                    <h3>Keystrokes</h3>
+                    <div class="big" style="font-size: 1.2rem;"><span id="res-correct" style="color:var(--correct)">0</span> | <span id="res-incorrect" style="color:var(--incorrect)">0</span></div>
+                    <div style="font-size: 0.8rem; color:var(--text-muted); margin-top:5px;">Correct | Incorrect</div>
+                </div>
+            </div>
+
+            <div class="glass-card chart-container">
+                <canvas id="wpmChart"></canvas>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="btn-next-test">Next Test ↻</button>
+                <button type="button" class="btn btn-secondary" id="btn-view-stats">View Statistics</button>
+            </div>
+        </section>
+
+        <!-- VIEW: Statistics -->
+        <section id="view-statistics" class="view-section">
+            <div class="glass-card" style="padding: 30px;">
+                <h2>Your Typing Statistics</h2>
+                <div class="results-grid" style="margin-top: 20px;">
+                    <div class="glass-card result-card" style="background: transparent; box-shadow: none; border: 1px dashed var(--border);">
+                        <h3>Highest WPM</h3>
+                        <div class="big" id="stat-high-wpm">0</div>
+                    </div>
+                    <div class="glass-card result-card" style="background: transparent; box-shadow: none; border: 1px dashed var(--border);">
+                        <h3>Average WPM</h3>
+                        <div class="big" id="stat-avg-wpm">0</div>
+                    </div>
+                    <div class="glass-card result-card" style="background: transparent; box-shadow: none; border: 1px dashed var(--border);">
+                        <h3>Tests Completed</h3>
+                        <div class="big" id="stat-tests">0</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Recent History</h3>
+                <div style="overflow-x: auto;">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>WPM</th>
+                                <th>Accuracy</th>
+                                <th>Mode/Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn btn-secondary" style="margin-top: 20px;" id="btn-clear-stats">Clear Data</button>
+            </div>
+        </section>
+
+        <!-- VIEW: Leaderboard -->
+        <section id="view-leaderboard" class="view-section">
+            <div class="glass-card" style="padding: 40px; text-align: center;">
+                <h2>Global Leaderboard</h2>
+                <div style="font-size: 4rem; margin: 20px 0;">🌍</div>
+                <h3>Coming Soon</h3>
+                <p>The global leaderboard requires a backend connection to sync scores securely.<br>This feature will be available in the next major update.</p>
+                <button type="button" class="btn btn-primary" style="margin-top:20px;" id="btn-leaderboard-home">Back to Home</button>
+            </div>
+        </section>
+
+        <!-- VIEW: About -->
+        <section id="view-about" class="view-section">
+            <div class="glass-card" style="padding: 30px;">
+                <h2>About TypeMaster</h2>
+                <p>TypeMaster is a professional typing speed test and practice platform designed to help you improve your typing accuracy and speed. Using a standard calculation formula (1 word = 5 characters), we provide precise Net WPM and Gross WPM metrics.</p>
+                <h3>How WPM is Calculated</h3>
+                <p>We use the industry standard standard calculation: <strong>Gross WPM</strong> is total characters divided by 5, divided by time in minutes. <strong>Net WPM</strong> subtracts uncorrected errors per minute from the Gross WPM.</p>
+                <h3>Privacy</h3>
+                <p>Your typing metrics and settings are stored locally in your browser (LocalStorage). We do not collect or transmit your typing data to external servers without your explicit action.</p>
+            </div>
+        </section>
+
+        <!-- VIEW: Privacy -->
+        <section id="view-privacy" class="view-section">
+            <div class="glass-card" style="padding: 30px;">
+                <h2>Privacy Policy</h2>
+                <p>Last updated: 2026</p>
+                <p>TypeMaster respects your privacy. All typing test results, preferences (theme, sound), and custom texts are stored locally in your web browser utilizing Web Storage API (LocalStorage). We do not have a backend database collecting this information.</p>
+            </div>
+        </section>
+
+        <!-- VIEW: Terms -->
+        <section id="view-terms" class="view-section">
+            <div class="glass-card" style="padding: 30px;">
+                <h2>Terms of Service</h2>
+                <p>By using TypeMaster, you agree to use the application as provided. The service is provided "as is" without warranty. Do not use the custom text field to process highly sensitive personal information, as it runs locally but on a web interface.</p>
+            </div>
+        </section>
+
+        <!-- VIEW: Contact -->
+        <section id="view-contact" class="view-section">
+            <div class="glass-card" style="padding: 30px; text-align: center;">
+                <h2>Contact Us</h2>
+                <p>Have suggestions, found a bug, or want to collaborate?</p>
+                <p style="font-size: 1.2rem; font-weight: bold; margin: 20px 0;">
+                    <a href="mailto:ambabar@gmail.com" style="color: var(--primary);">ambabar@gmail.com</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Placeholder -->
+        <div class="ad-container">
+            Advertisement
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo-area" style="margin-bottom: 15px;" onclick="navigateTo('home')" role="button" tabindex="0">
+                    <div class="logo-text">Type<span>Master</span></div>
+                </div>
+                <p style="font-size: 0.9rem;">Test Your Speed. Improve Your Skills.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#" class="footer-link" data-target="typing-test">Typing Test</a>
+                <a href="#" class="footer-link" data-target="practice">Practice</a>
+                <a href="#" class="footer-link" data-target="statistics">Statistics</a>
+                <a href="#" class="footer-link" data-target="leaderboard">Leaderboard</a>
+                <a href="#" class="footer-link" data-target="about">About</a>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#" class="footer-link" data-target="privacy">Privacy Policy</a>
+                <a href="#" class="footer-link" data-target="terms">Terms of Service</a>
+                <a href="#" class="footer-link" data-target="contact">Contact</a>
+            </div>
+            
+            <div class="footer-col developer-col">
+                <h4>Developer</h4>
+                <p>Designed & Developed by<br><strong>Muhammad Babar</strong></p>
+                <img id="footer-signature" src="assets/signature.png" alt="Signature" class="signature-img">
+                
+                <div class="contact-links">
+                    <a href="tel:03028194876" class="contact-link">
+                        📞 03028194876
+                    </a>
+                    <a href="tel:03402215143" class="contact-link">
+                        📞 03402215143
+                    </a>
+                    <a href="mailto:ambabar@gmail.com" class="contact-link">
+                        ✉️ ambabar@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright-area">
+            <p>&copy; 2026 TypeMaster. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application -->
+    <script>
+        // ============================================================
+        // 1. CONFIG & BRAND
+        // ============================================================
+        const BRAND = {
+            logo: "assets/logo.png",
+            favicon: "assets/favicon.png"
+        };
+
+        const CORPUS = {
+            beginner: ["the", "cat", "dog", "is", "a", "it", "to", "and", "in", "on", "you", "my", "we", "can", "see", "run", "go", "me", "up", "at"],
+            easy: ["time", "year", "people", "way", "day", "man", "thing", "woman", "life", "child", "world", "school", "state", "family", "student", "group", "country", "problem", "hand", "part", "place", "case", "week", "company", "system"],
+            medium: ["The quick brown fox jumps over the lazy dog.", "Typing fast requires muscle memory and consistent daily practice.", "Always look at the screen, not your hands.", "Focus on accuracy first, and speed will naturally follow.", "A journey of a thousand miles begins with a single step.", "Success is not final, failure is not fatal: it is the courage to continue that counts."],
+            hard: ["Programming necessitates algorithmic logic, meticulous syntax comprehension, and debugging persistence.", "The synchronization of cognitive processing and motor skills determines typing velocity.", "Furthermore, ubiquitous technology fundamentally alters interpersonal communication paradigms.", "Consequently, maintaining an ergonomic posture mitigates repetitive strain injuries.", "Ambiguous documentation often exacerbates systemic architectural flaws in software engineering."],
+            expert: ["In 2026, approx. 87% of devs used ES6+ features (e.g., arrow functions () => {}).", "const a = 42; let b = \"String!\"; if (a !== b) { console.log('Mismatch'); }", "Contact support@example.com or call 1-800-555-0199 for assistance!", "Coordinates: 40° 42' 46\" N / 74° 0' 21\" W (NYC).", "Encryption keys typically utilize 256-bit AES algorithms (or higher!)."]
+        };
+
+        // ============================================================
+        // 2. STATE
+        // ============================================================
+        const STATE = {
+            view: 'home',
+            mode: 'timed', // timed, practice, custom
+            timeLimit: 15,
+            difficulty: 'easy',
+            customText: '',
+            
+            targetText: '',
+            typedText: '',
+            totalKeystrokes: 0,
+            totalErrors: 0,
+            
+            isActive: false,
+            timeElapsed: 0,
+            timerInterval: null,
+            wpmHistory: [], 
+            
+            soundEnabled: true,
+            theme: 'dark',
+            keyboardVisible: true
+        };
+
+        let audioCtx = null;
+
+        // ============================================================
+        // 3. DOM CACHE
+        // ============================================================
+        const DOM = {
+            views: document.querySelectorAll('.view-section'),
+            navLinks: document.querySelectorAll('.nav-link'),
+            input: document.getElementById('hidden-input'),
+            display: document.getElementById('text-display'),
+            container: document.getElementById('typing-container'),
+            liveTime: document.querySelector('#live-time .stat-val'),
+            liveWpm: document.querySelector('#live-wpm .stat-val'),
+            liveAcc: document.querySelector('#live-acc .stat-val'),
+            kbConfig: document.getElementById('test-config-bar'),
+            keyboard: document.querySelector('.keyboard'),
+            keyboardWrapper: document.getElementById('keyboard-viz'),
+            chart: document.getElementById('wpmChart')
+        };
+
+        // ============================================================
+        // 4. INITIALIZATION & UI
+        // ============================================================
+        function initApp() {
+            applyBrandConfig();
+            loadSettings();
+            generateKeyboard();
+            setupEventListeners();
+            navigateTo('home');
+        }
+
+        function applyBrandConfig() {
+            const logo = document.getElementById('header-logo');
+            if (BRAND.logo) {
+                logo.src = BRAND.logo;
+                logo.style.display = 'block';
+                logo.onerror = () => logo.style.display = 'none';
+            }
+
+            if (BRAND.favicon) {
+                let link = document.querySelector("link[rel~='icon']");
+                if (!link) {
+                    link = document.createElement('link');
+                    link.rel = 'icon';
+                    document.head.appendChild(link);
+                }
+                link.href = BRAND.favicon;
+            }
+        }
+
+        // ============================================================
+        // 5. NAVIGATION
+        // ============================================================
+        function navigateTo(viewId) {
+            // Stop any active test if navigating away
+            if(STATE.isActive && viewId !== 'typing-test') resetTest();
+
+            DOM.views.forEach(v => v.classList.remove('active'));
+            const targetView = document.getElementById(`view-${viewId}`);
+            if (targetView) targetView.classList.add('active');
+            
+            DOM.navLinks.forEach(l => {
+                l.classList.toggle('active', l.dataset.target === viewId);
+            });
+
+            STATE.view = viewId;
+            document.getElementById('main-nav').classList.remove('open');
+
+            if (viewId === 'statistics') renderStatsTable();
+            window.scrollTo(0,0);
+        }
+
+        function startTestMode(mode) {
+            STATE.mode = mode; // 'typing-test' (timed) or 'practice'
+            DOM.kbConfig.style.display = (mode === 'typing-test') ? 'flex' : 'none';
+            if(mode === 'practice') STATE.difficulty = 'medium'; // Default for practice
+            navigateTo('typing-test');
+            resetTest();
+        }
+
+        // ============================================================
+        // 6. TYPING ENGINE
+        // ============================================================
+        function generateText() {
+            if(STATE.mode === 'custom') return STATE.customText;
+
+            let words = [];
+            const diff = STATE.difficulty;
+            const pool = CORPUS[diff];
+            const wordCount = STATE.mode === 'practice' ? 200 : (STATE.timeLimit * 2.5); // Ensure enough words
+            
+            if (diff === 'beginner' || diff === 'easy') {
+                for(let i=0; i<wordCount; i++) {
+                    words.push(pool[Math.floor(Math.random() * pool.length)]);
+                }
+            } else {
+                let sentenceCount = Math.ceil(wordCount / 10);
+                for(let i=0; i<sentenceCount; i++) {
+                    words.push(pool[Math.floor(Math.random() * pool.length)]);
+                }
+            }
+            return words.join(diff === 'beginner' || diff === 'easy' ? ' ' : ' ');
+        }
+
+        function renderText() {
+            DOM.display.innerHTML = '';
+            const frag = document.createDocumentFragment();
+            
+            for (let i = 0; i < STATE.targetText.length; i++) {
+                const span = document.createElement('span');
+                span.textContent = STATE.targetText[i];
+                frag.appendChild(span);
+            }
+            DOM.display.appendChild(frag);
+            updateVisuals();
+        }
+
+        function resetTest() {
+            clearInterval(STATE.timerInterval);
+            STATE.isActive = false;
+            STATE.timeElapsed = 0;
+            STATE.typedText = '';
+            STATE.totalKeystrokes = 0;
+            STATE.totalErrors = 0;
+            STATE.wpmHistory = [];
+            
+            DOM.input.value = '';
+            DOM.input.disabled = false;
+            
+            STATE.targetText = generateText();
+            renderText();
+            
+            DOM.liveTime.textContent = STATE.mode === 'typing-test' ? STATE.timeLimit : '0';
+            DOM.liveWpm.textContent = '0';
+            DOM.liveAcc.textContent = '100%';
+            
+            DOM.display.style.transform = `translateY(0px)`;
+            
+            // Re-focus the input safely
+            setTimeout(() => { DOM.input.focus(); }, 10);
+        }
+
+        function handleInput(e) {
+            initAudioContext(); 
+            
+            if(!STATE.isActive && DOM.input.value.length > 0) {
+                startTimer();
+                STATE.isActive = true;
+            }
+
+            const oldLen = STATE.typedText.length;
+            let currentVal = DOM.input.value;
+            
+            if (currentVal.length > STATE.targetText.length) {
+                currentVal = currentVal.substring(0, STATE.targetText.length);
+                DOM.input.value = currentVal;
+            }
+
+            STATE.typedText = currentVal;
+            const newLen = STATE.typedText.length;
+
+            if (newLen > oldLen) {
+                const addedChars = newLen - oldLen;
+                STATE.totalKeystrokes += addedChars;
+                
+                const lastCharIdx = newLen - 1;
+                const isCorrect = STATE.typedText[lastCharIdx] === STATE.targetText[lastCharIdx];
+                if (!isCorrect) STATE.totalErrors++;
+                
+                playSound(!isCorrect);
+            }
+
+            updateVisuals();
+            calculateLiveStats();
+
+            if (STATE.typedText.length === STATE.targetText.length) {
+                finishTest();
+            }
+        }
+
+        function updateVisuals() {
+            const spans = DOM.display.children;
+            let activeElement = null;
+
+            for (let i = 0; i < STATE.targetText.length; i++) {
+                spans[i].className = '';
+                
+                if (i < STATE.typedText.length) {
+                    if (STATE.typedText[i] === STATE.targetText[i]) {
+                        spans[i].classList.add('correct');
+                    } else {
+                        spans[i].classList.add('incorrect');
+                    }
+                } else if (i === STATE.typedText.length) {
+                    spans[i].classList.add('active');
+                    activeElement = spans[i];
+                }
+            }
+
+            if (activeElement) {
+                const containerTop = DOM.container.scrollTop;
+                const offset = activeElement.offsetTop;
+                if (offset > containerTop + 60) {
+                    DOM.display.style.transform = `translateY(-${offset - 30}px)`;
+                } else if (offset === 0) {
+                    DOM.display.style.transform = `translateY(0px)`;
+                }
+            }
+        }
+
+        // ============================================================
+        // 7. TIMER & CALCULATIONS
+        // ============================================================
+        function startTimer() {
+            STATE.timerInterval = setInterval(() => {
+                STATE.timeElapsed++;
+                
+                if (STATE.mode === 'typing-test') {
+                    const remaining = STATE.timeLimit - STATE.timeElapsed;
+                    DOM.liveTime.textContent = remaining;
+                    if (remaining <= 0) finishTest();
+                } else {
+                    DOM.liveTime.textContent = STATE.timeElapsed;
+                }
+                
+                calculateLiveStats(true);
+            }, 1000);
+        }
+
+        function getMetrics() {
+            const minutes = STATE.timeElapsed / 60;
+            const grossWPM = minutes > 0 ? (STATE.typedText.length / 5) / minutes : 0;
+            
+            let uncorrected = 0;
+            let correctChars = 0;
+            for(let i = 0; i < STATE.typedText.length; i++) {
+                if (STATE.typedText[i] !== STATE.targetText[i]) uncorrected++;
+                else correctChars++;
+            }
+            
+            const netWPM = Math.max(0, grossWPM - (minutes > 0 ? (uncorrected / minutes) : 0));
+            const accuracy = STATE.totalKeystrokes > 0 ? Math.max(0, ((STATE.totalKeystrokes - STATE.totalErrors) / STATE.totalKeystrokes) * 100) : 100;
+            
+            return {
+                netWPM: Math.round(netWPM),
+                grossWPM: Math.round(grossWPM),
+                accuracy: accuracy.toFixed(1),
+                correctChars,
+                uncorrected,
+                minutes
+            };
+        }
+
+        function calculateLiveStats(saveHistory = false) {
+            if (STATE.timeElapsed === 0) return;
+            const metrics = getMetrics();
+            DOM.liveWpm.textContent = metrics.netWPM;
+            DOM.liveAcc.textContent = metrics.accuracy + '%';
+            
+            if (saveHistory) {
+                STATE.wpmHistory.push({
+                    time: STATE.timeElapsed,
+                    wpm: metrics.netWPM
+                });
+            }
+        }
+
+        function finishTest() {
+            clearInterval(STATE.timerInterval);
+            DOM.input.disabled = true;
+            STATE.isActive = false;
+            
+            const metrics = getMetrics();
+            saveResult(metrics);
+            showResults(metrics);
+        }
+
+        // ============================================================
+        // 8. RESULTS & GRAPH
+        // ============================================================
+        function showResults(metrics) {
+            document.getElementById('res-wpm').textContent = metrics.netWPM;
+            document.getElementById('res-acc').textContent = metrics.accuracy + '%';
+            document.getElementById('res-gross').textContent = metrics.grossWPM;
+            document.getElementById('res-correct').textContent = metrics.correctChars;
+            document.getElementById('res-incorrect').textContent = metrics.uncorrected;
+
+            const ratingEl = document.getElementById('result-rating');
+            const msgEl = document.getElementById('result-message');
+            
+            if(metrics.netWPM >= 100) { ratingEl.textContent = "Expert Typist"; msgEl.textContent = "Incredible! You type faster than 99% of people."; }
+            else if(metrics.netWPM >= 70) { ratingEl.textContent = "Professional Typist"; msgEl.textContent = "Outstanding speed and accuracy."; }
+            else if(metrics.netWPM >= 50) { ratingEl.textContent = "Advanced Typist"; msgEl.textContent = "Great job! You're above average."; }
+            else if(metrics.netWPM >= 30) { ratingEl.textContent = "Intermediate Typist"; msgEl.textContent = "Good foundation, keep practicing!"; }
+            else { ratingEl.textContent = "Beginner Typist"; msgEl.textContent = "Everyone starts somewhere. Practice makes perfect."; }
+
+            navigateTo('results');
+            // Allow DOM to update before drawing chart
+            setTimeout(drawChart, 100);
+        }
+
+        function drawChart() {
+            const canvas = document.getElementById('wpmChart');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = canvas.parentElement.clientWidth - 40;
+            canvas.height = 260;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if(STATE.wpmHistory.length < 2) {
+                ctx.fillStyle = STATE.theme === 'dark' ? '#94a3b8' : '#64748b';
+                ctx.font = '16px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText("Not enough data to draw graph.", canvas.width/2, canvas.height/2);
+                return;
+            }
+
+            const maxWpm = Math.max(20, ...STATE.wpmHistory.map(d => d.wpm)) * 1.2;
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = 30;
+            
+            const chartW = width - padding * 2;
+            const chartH = height - padding * 2;
+            
+            const isDark = STATE.theme === 'dark';
+
+            // Axes
+            ctx.beginPath();
+            ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)';
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.stroke();
+
+            // Line
+            ctx.beginPath();
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 3;
+            
+            const totalTime = STATE.wpmHistory[STATE.wpmHistory.length-1].time;
+
+            STATE.wpmHistory.forEach((point, i) => {
+                const x = padding + (point.time / totalTime) * chartW;
+                const y = height - padding - (point.wpm / maxWpm) * chartH;
+                if(i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // Gradient Fill
+            ctx.lineTo(padding + chartW, height - padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.closePath();
+            
+            const gradient = ctx.createLinearGradient(0, padding, 0, height - padding);
+            gradient.addColorStop(0, 'rgba(59, 130, 246, 0.4)');
+            gradient.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+        }
+
+        // ============================================================
+        // 9. LOCAL STORAGE & STATS
+        // ============================================================
+        function saveResult(metrics) {
+            try {
+                let history = JSON.parse(localStorage.getItem('tm_history')) || [];
+                const record = {
+                    date: new Date().toLocaleDateString(),
+                    wpm: metrics.netWPM,
+                    acc: metrics.accuracy,
+                    mode: STATE.mode === 'custom' ? 'Custom' : (STATE.mode === 'practice' ? 'Practice' : `${STATE.timeLimit}s ${STATE.difficulty}`)
+                };
+                history.unshift(record);
+                if(history.length > 50) history.pop();
+                localStorage.setItem('tm_history', JSON.stringify(history));
+            } catch (e) { console.error("LocalStorage error", e); }
+        }
+
+        function renderStatsTable() {
+            try {
+                const history = JSON.parse(localStorage.getItem('tm_history')) || [];
+                const tbody = document.getElementById('history-tbody');
+                tbody.innerHTML = '';
+                
+                if (history.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No tests completed yet.</td></tr>';
+                    document.getElementById('stat-high-wpm').textContent = '0';
+                    document.getElementById('stat-avg-wpm').textContent = '0';
+                    document.getElementById('stat-tests').textContent = '0';
+                    return;
+                }
+
+                let maxWpm = 0;
+                let sumWpm = 0;
+
+                history.forEach(item => {
+                    if (item.wpm > maxWpm) maxWpm = item.wpm;
+                    sumWpm += item.wpm;
+                    
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${item.date}</td>
+                        <td style="color:var(--primary); font-weight:bold;">${item.wpm}</td>
+                        <td>${item.acc}%</td>
+                        <td>${item.mode}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('stat-high-wpm').textContent = maxWpm;
+                document.getElementById('stat-avg-wpm').textContent = Math.round(sumWpm / history.length);
+                document.getElementById('stat-tests').textContent = history.length;
+                
+            } catch(e) {
+                console.error("Stats render error", e);
+            }
+        }
+
+        // ============================================================
+        // 10. SOUND & THEME
+        // ============================================================
+        function loadSettings() {
+            try {
+                const s = localStorage.getItem('tm_sound');
+                if (s !== null) STATE.soundEnabled = s === 'true';
+                
+                const t = localStorage.getItem('tm_theme');
+                if (t) STATE.theme = t;
+                else STATE.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                
+                applyTheme();
+                updateSoundBtn();
+            } catch(e) {}
+        }
+
+        function toggleTheme() {
+            STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+            try { localStorage.setItem('tm_theme', STATE.theme); } catch(e){}
+            if(STATE.view === 'results') setTimeout(drawChart, 50);
+        }
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', STATE.theme);
+        }
+
+        function toggleSound() {
+            STATE.soundEnabled = !STATE.soundEnabled;
+            updateSoundBtn();
+            try { localStorage.setItem('tm_sound', STATE.soundEnabled); } catch(e){}
+        }
+
+        function updateSoundBtn() {
+            document.getElementById('btn-sound').textContent = STATE.soundEnabled ? '🔊' : '🔇';
+        }
+
+        function initAudioContext() {
+            if (!audioCtx && STATE.soundEnabled) {
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                } catch(e) {}
+            }
+        }
+
+        function playSound(isError) {
+            if (!STATE.soundEnabled || !audioCtx) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.type = isError ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(isError ? 250 : 500, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } catch(e) {}
+        }
+
+        // ============================================================
+        // 11. KEYBOARD VISUALIZER
+        // ============================================================
+        function generateKeyboard() {
+            const rows = [
+                ['Q','W','E','R','T','Y','U','I','O','P'],
+                ['A','S','D','F','G','H','J','K','L'],
+                ['Z','X','C','V','B','N','M']
+            ];
+            
+            DOM.keyboard.innerHTML = '';
+            
+            rows.forEach((row, i) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'kb-row';
+                row.forEach(key => {
+                    const k = document.createElement('div');
+                    k.className = 'key';
+                    k.dataset.code = `Key${key}`;
+                    k.textContent = key;
+                    rowDiv.appendChild(k);
+                });
+                DOM.keyboard.appendChild(rowDiv);
+            });
+            
+            const spaceRow = document.createElement('div');
+            spaceRow.className = 'kb-row';
+            const space = document.createElement('div');
+            space.className = 'key spacebar';
+            space.dataset.code = 'Space';
+            spaceRow.appendChild(space);
+            DOM.keyboard.appendChild(spaceRow);
+        }
+
+        function highlightKey(code, active) {
+            if (!STATE.keyboardVisible) return;
+            const el = document.querySelector(`.key[data-code="${code}"]`);
+            if(el) {
+                if(active) el.classList.add('pressed');
+                else el.classList.remove('pressed');
+            }
+        }
+
+        // ============================================================
+        // 12. EVENT LISTENERS
+        // ============================================================
+        function setupEventListeners() {
+            // Theme, Sound, Menu
+            document.getElementById('btn-theme').addEventListener('click', function(e) { this.blur(); toggleTheme(); });
+            document.getElementById('btn-sound').addEventListener('click', function(e) { this.blur(); toggleSound(); });
+            document.getElementById('btn-menu').addEventListener('click', function(e) { 
+                this.blur();
+                document.getElementById('main-nav').classList.toggle('open');
+            });
+
+            // Nav Links (Desktop Menu)
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('main-nav').classList.remove('open');
+                    const target = e.currentTarget.dataset.target;
+                    if(target === 'typing-test') startTestMode('typing-test');
+                    else if(target === 'practice') startTestMode('practice');
+                    else navigateTo(target);
+                });
+            });
+
+            // Footer Links
+            document.querySelectorAll('.footer-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = e.currentTarget.dataset.target;
+                    if(target === 'typing-test') startTestMode('typing-test');
+                    else if(target === 'practice') startTestMode('practice');
+                    else navigateTo(target);
+                });
+            });
+
+            // Hero Buttons
+            document.getElementById('btn-hero-start').addEventListener('click', () => startTestMode('typing-test'));
+            document.getElementById('btn-hero-practice').addEventListener('click', () => startTestMode('practice'));
+
+            // Typing Area
+            DOM.container.addEventListener('click', () => DOM.input.focus());
+            DOM.input.addEventListener('input', handleInput);
+            DOM.input.addEventListener('paste', (e) => e.preventDefault()); 
+
+            // Global Keydown
+            document.addEventListener('keydown', (e) => {
+                highlightKey(e.code, true);
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    document.getElementById('btn-restart-test').focus();
+                }
+            });
+            document.addEventListener('keyup', (e) => highlightKey(e.code, false));
+
+            // Test Config & Controls
+            document.getElementById('btn-restart-test').addEventListener('click', function(e) {
+                this.blur(); 
+                resetTest();
+            });
+
+            document.getElementById('btn-toggle-keyboard').addEventListener('click', function(e) {
+                this.blur();
+                STATE.keyboardVisible = !STATE.keyboardVisible;
+                DOM.keyboardWrapper.style.display = STATE.keyboardVisible ? 'block' : 'none';
+                DOM.input.focus(); 
+            });
+
+            document.querySelectorAll('#time-options .config-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.currentTarget.blur();
+                    document.querySelectorAll('#time-options .config-btn').forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                    STATE.timeLimit = parseInt(e.currentTarget.dataset.val);
+                    resetTest();
+                });
+            });
+
+            document.querySelectorAll('#difficulty-options .config-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.currentTarget.blur();
+                    document.querySelectorAll('#difficulty-options .config-btn').forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                    STATE.difficulty = e.currentTarget.dataset.val;
+                    resetTest();
+                });
+            });
+
+            // Custom Mode
+            document.getElementById('btn-start-custom').addEventListener('click', (e) => {
+                e.preventDefault();
+                const raw = document.getElementById('custom-text-input').value;
+                const cleaned = raw.replace(/\s+/g, ' ').trim();
+                if(cleaned.length < 5) {
+                    document.getElementById('custom-error').style.display = 'block';
+                    return;
+                }
+                document.getElementById('custom-error').style.display = 'none';
+                STATE.mode = 'custom';
+                STATE.customText = cleaned;
+                DOM.kbConfig.style.display = 'none';
+                navigateTo('typing-test');
+                resetTest();
+            });
+
+            // Results & Stats Views
+            document.getElementById('btn-next-test').addEventListener('click', restartCurrentMode);
+            document.getElementById('btn-view-stats').addEventListener('click', () => navigateTo('statistics'));
+            
+            document.getElementById('btn-clear-stats').addEventListener('click', () => {
+                if(confirm("Are you sure you want to clear all your statistics?")) {
+                    localStorage.removeItem('tm_history');
+                    renderStatsTable();
+                }
+            });
+
+            document.getElementById('btn-leaderboard-home').addEventListener('click', () => navigateTo('home'));
+        }
+
+        function restartCurrentMode() {
+            if(STATE.mode === 'custom' || STATE.mode === 'practice' || STATE.mode === 'typing-test') {
+                navigateTo('typing-test');
+                resetTest();
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>
